@@ -4,14 +4,8 @@
 }
 
 @font-face {
-	font-family: "InputMono";
-	src: url("/fonts/InputMono-Regular.ttf") format("truetype");
-}
-
-@font-face {
-	font-family: "InputMono";
-	src: url("/fonts/InputMono-Bold.ttf") format("truetype");
-	font-weight: bold;
+	font-family: "DepartureMono Nerd Font";
+	src: url("/fonts/DepartureMonoNerdFont-Regular.otf") format("opentype");
 }
 
 * { 
@@ -26,7 +20,7 @@ html, body, section {
 
 body {
 	background: #36284a;
-	font-family: "InputMono";
+	font-family: "DepartureMono Nerd Font";
 }
 
 section {
@@ -77,8 +71,11 @@ div.header h1 {
 }
 
 a {
-	text-decoration: none;
 	font-weight: bold;
+}
+
+h1 a, ul.container__sidebar__navbar li a {
+	text-decoration: none;
 }
 
 ul.container__sidebar__navbar {
