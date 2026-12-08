@@ -128,6 +128,10 @@ div.container__main ul {
 	margin-left: 10px;
 }
 
+div.container__main ol {
+	margin-left: 30px;
+}
+
 div.container__main li > ul {
     margin-left: 20px;
 }
