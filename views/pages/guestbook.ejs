@@ -1,14 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<%- include('../partials/head'); %>
+	<%- include('../partials/head', { pageTitle: "Guestbook" }); %>
 </head>
 <body>
 	<%- include('../partials/header'); %>
 	<%- include('../partials/container'); %>
+	<div class="guestbook">
 	<h1>Guestbook</h1>
 	<p>Leave a message. <a href="/guestbook/rules">Rules</a></p>
-	<p><strong>TBA</strong></p>
+	<details>
+		<summary>Click to reveal form</summary>
+		<form class="guestbook__form" action="/guestbook/submit" method="POST">
+			<fieldset>
+				<label for="display_name" class="guestbook__form__label">Display Name</label>
+				<input type="text" name="display_name" class="guestbook__form__input" required>
+			</fieldset>
+			<fieldset>
+				<label for="link" class="guestbook__form__label">Link (optional)</label>
+				<input type="text" name="link" class="guestbook__form__input">
+			</fieldset>
+			<fieldset>
+				<label for="message" class="guestbook__form__label">Message</label>
+				<textarea name="message" class="guestbook__form__input" required></textarea>
+			</fieldset>
+			<input type="submit" value="Submit" class="guestbook__form__submit">
+		</form>
+	</details>
+	<div class="guestbook__navigator">
+		<% if (pageNo > 1) { %>
+			<a href="/guestbook?p=<%= pageNo-1 %>"></a>
+		<% } %>
+		<strong><%= `${pageNo}/${pageCount}` %></strong>
+		<% if (pageNo < pageCount) { %>
+			<a href="/guestbook?p=<%= pageNo+1 %>"></a>
+		<% } %>
+	</div>
+	<div class="guestbook__container">
+				<% const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]; %>
+		<% const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; %>
+		<% entries.forEach(entry => { %>
+			<div class="guestbook__container__entry">
+				<p><strong><%= entry["DisplayName"] %></strong></p>
+				<% if (entry["Link"].length) { %>
+					<p><a href="<%= entry["Link"] %>"><%= entry["Link"] %></a></p>
+				<% } %>
+				<p>
+					<% const d = new Date(entry["Timestamp"]) %>
+					<% const hour = d.getHours() %>
+					<% const isPM = hour >= 12 %>
+					<% const hour12Hrs = (isPM) ? hour - 12 : ((hour == 0) ? 12 : hour); %>
+					<% const minutes = d.getMinutes() %>
+
+					<% const dStr = `${weekdays[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()} ${(hour12Hrs < 10) ? "0": ""}${hour12Hrs}:${(minutes < 10) ? "0": ""}${minutes} ${(isPM) ? "PM" : "AM"}`; %>
+					<%= dStr %></p>
+				<p><%= entry["Message"] %></p>
+			</div>
+		<% }); %>
+	</div>
+	</div>
 	<%- include('../partials/footer'); %>
 </body>
 </html>

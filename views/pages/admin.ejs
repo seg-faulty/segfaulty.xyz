@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+	<title>Admin</title>
+	<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+	<div class="guestbook-queue">
+		<h2>Guestbook Moderation Queue</h2>
+		<% queue.forEach(entry => { %>
+			<div class="guestbook-queue__message">
+				<p><strong>Display Name:</strong> <%= entry["DisplayName"] %></p>
+				
+				<% if (entry["Link"].length) { %>
+				<p><strong>Link:</strong> <a href="<%= entry["Link"] %>"><%= entry["Link"] %></a></p>
+				<% } %>
+
+				<p><strong>Posted:</strong> <%= entry["WhenPosted"] %></p>
+				<p><strong>Message:</strong> <%= entry["Message"] %></p>
+				<div class="guestbook-queue__message__options">
+					<form action="/admin/guestbook/approve" method="POST">
+						<input name="id" value="<%= entry["ID"] %>" type="hidden" required>
+						<input type="submit" value="">
+					</form>
+					<form action="/admin/guestbook/delete" method="POST">
+						<input name="id" value="<%= entry["ID"] %>" type="hidden" required>
+						<input type="submit" value="󰩹">
+					</form>
+				</div>
+			</div>
+		<% }); %>
+		<p>
+			<% if (pageNo > 1) { %>
+				<a href="/admin?p=<%= pageNo-1 %>">Back</a>
+			<% } %>
+			<strong><%= `${pageNo}/${pageCount}` %></strong>
+			<% if (pageNo < pageCount) { %>
+				<a href="/admin?p=<%= pageNo+1 %>">Forward</a>
+			<% } %>
+		</p>
+	</div>
+</body>
+</html>

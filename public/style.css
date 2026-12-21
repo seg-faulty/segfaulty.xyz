@@ -188,3 +188,85 @@ div.login form * {
 	cursor: pointer;
 }
 
+form.guestbook__form fieldset {
+	margin-top: 20px;
+	border: none;
+}
+
+label.guestbook__form__label {
+	margin-bottom: 6px;
+	display: block;
+}
+
+form.guestbook__form fieldset > * {
+	display: block;
+	border-radius: 0;
+}
+
+.guestbook__form__input {
+	width: 100%;
+	border: 2px solid #5e4a7d;
+	background: #4c3c66;
+}
+
+input.guestbook__form__input {
+	height: 30px;
+}
+
+textarea.guestbook__form__input {
+	resize: none;
+	height: 100px;
+}
+
+input[type="submit"].guestbook__form__submit {
+	width: 100%;
+	max-width: 300px;
+	height: 35px;
+	margin-left: auto;
+	margin-right: auto;
+	display: block;
+	margin-top: 15px;
+	background: #624d84;
+	font-weight: bold;
+	font-family: "DepartureMono Nerd Font";
+	border-radius: 3px;
+	border: 3px solid #765d9d;
+}
+
+input[type="submit"].guestbook__form__submit:hover {
+	background: #554374;
+	border-color: #67518a;
+	cursor: pointer;
+}
+
+details { cursor: pointer; }
+
+div.guestbook__container {
+	margin-top: 7px;
+	height: 100%;
+	flex: 1 1 1px;
+	overflow-y: scroll;
+	border: 1px solid #7a6d8b;
+}
+
+div.guestbook {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+div.guestbook__container__entry {
+	border: 1px solid #7a6d8b;
+	padding: 4px;
+}
+
+div.guestbook__navigator {
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+div.guestbook__navigator a {
+	text-decoration: none;
+}
+
