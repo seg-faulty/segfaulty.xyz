@@ -29,11 +29,11 @@
 	</details>
 	<div class="guestbook__navigator">
 		<% if (pageNo > 1) { %>
-			<a href="/guestbook?p=<%= pageNo-1 %>"></a>
+			<a class="nerdfont" href="/guestbook?p=<%= pageNo-1 %>"></a>
 		<% } %>
 		<strong><%= `${pageNo}/${pageCount}` %></strong>
 		<% if (pageNo < pageCount) { %>
-			<a href="/guestbook?p=<%= pageNo+1 %>"></a>
+			<a class="nerdfont" href="/guestbook?p=<%= pageNo+1 %>"></a>
 		<% } %>
 	</div>
 	<div class="guestbook__container">

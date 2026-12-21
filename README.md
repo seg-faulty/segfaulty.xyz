@@ -36,9 +36,16 @@ The site can be accessed at `<your local ip>:<port>` in your browser. Initially,
 - RSS feed for blog
 - Mobile site
 - Ability for admin to make, edit, and delete blog posts; and approve/deny comments made on them
-- Strip the font to only contain essential icons, to reduce loading time
 - Show I2P/Tor links instead of clearnet for my Gitea instance, when connected via those networks
 - Projects page
+
+## Changelog
+
+### Monday 21st December 2026
+
+- Implemented Guestbook
+- Implemented admin account creation/login
+- Stripped the Nerd Font to only contain icons used by the site, reducing loading time on slow connections
 
 ## AI Disclaimer
 
