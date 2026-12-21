@@ -27,6 +27,7 @@ The site can be accessed at `<your local ip>:<port>` in your browser. Initially,
 - Admin account registration and login
 - Basic admin dashboard, approving/deleting guestbook messages
 - Submitting messages to guestbook
+- Mobile site
 
 ### PLANNED:
 - Tor version
@@ -34,7 +35,6 @@ The site can be accessed at `<your local ip>:<port>` in your browser. Initially,
 - Visually appealing and structured admin dashboard
 - Blog on homepage
 - RSS feed for blog
-- Mobile site
 - Ability for admin to make, edit, and delete blog posts; and approve/deny comments made on them
 - Show I2P/Tor links instead of clearnet for my Gitea instance, when connected via those networks
 - Projects page
@@ -46,6 +46,7 @@ The site can be accessed at `<your local ip>:<port>` in your browser. Initially,
 - Implemented Guestbook
 - Implemented admin account creation/login
 - Stripped the Nerd Font to only contain icons used by the site, reducing loading time on slow connections
+- Added mobile-responsive design
 
 ## AI Disclaimer
 

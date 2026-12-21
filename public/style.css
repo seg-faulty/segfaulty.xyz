@@ -19,6 +19,7 @@
 	color: #9781b5;
 }
 
+html, body { width: 100%; }
 html, body, section {
 	height: 100%;
 }
@@ -33,7 +34,7 @@ section {
 	flex-direction: column;
 	margin-left: auto;
 	margin-right: auto;
-	width: 800px;
+	max-width: 800px;
 }
 
 div.header, div.footer, div.container__sidebar, div.container__main, div.login {
@@ -46,12 +47,30 @@ div.header, div.footer, div.container__sidebar, div.container__main, div.login {
 
 div.header {
 	font-family: "ZeroThrees";
-	height: 55px;
+	height: fit-content;
 }
 
 div.container {
 	flex: 1 0 0;
 	display: flex;
+}
+
+@media (orientation: portrait) {
+	div.container {
+		flex-direction: column;
+	}
+	div.container__sidebar {
+		flex-basis: 0 !important;
+	}
+}
+
+@media (orientation: landscape) {
+	div.container__sidebar details::details-content {
+		content-visibility: visible;
+	}
+	summary.container__mobile-expand {
+		display: none;
+	}
 }
 
 div.container__sidebar {
@@ -75,6 +94,10 @@ div.header h1 {
 	font-size: 3em;
 }
 
+@media screen and (max-width: 500px) {
+	div.header h1 { font-size: 9vw !important; }
+}
+
 a {
 	font-weight: bold;
 }
@@ -85,21 +108,47 @@ h1 a, ul.container__sidebar__navbar li a {
 
 ul.container__sidebar__navbar {
 	list-style-type: none;
+	margin-bottom: 20px;
+}
+
+div.container__sidebar details > summary {
+	text-align: center;
+	list-style: none;
+}
+
+div.container__sidebar details > summary > .nerdfont {
+	color: #36284a;
+}
+
+div.container__sidebar details > summary::-webkit-details-marker {
+	display: none;
+}
+
+div.container__sidebar details:open > summary {
+	margin-bottom: 10px;
+}
+
+ul.container__sidebar__navbar, div.container__sidebar details > summary {
 	border: 2px solid #5e4a7d;
 	border-radius: 4px;
-	margin-bottom: 20px;
-} 
+}
+
+ul.container__sidebar__navbar li, div.container__sidebar details > summary {
+	padding: 5px 7px;
+}
+
+li.container__sidebar__navbar__header, div.container__sidebar details > summary {
+	font-weight: bold;
+	background: #5e4a7d;
+	color: #36284a;
+}
 
 ul.container__sidebar__navbar li {
-	padding: 5px 7px;
 	border-top: 2px solid #5e4a7d;
 }
 
 li.container__sidebar__navbar__header {
 	border-top: none !important;
-	font-weight: bold;
-	background: #5e4a7d;
-	color: #36284a;
 }
 
 ul.container__sidebar__navbar li a {
@@ -237,7 +286,7 @@ input[type="submit"].guestbook__form__submit {
 	margin-top: 15px;
 	background: #624d84;
 	font-weight: bold;
-	font-family: "DepartureMono Nerd Font";
+	font-family: "DepartureMono Regular";
 	border-radius: 3px;
 	border: 3px solid #765d9d;
 }
