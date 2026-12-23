@@ -328,3 +328,7 @@ div.guestbook__navigator a {
 	text-decoration: none;
 }
 
+figcaption {
+	text-align: center;
+	font-style: italic;
+}
