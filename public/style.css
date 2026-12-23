@@ -25,7 +25,7 @@ html, body, section {
 }
 
 body {
-	background: #36284a;
+	background: #241e2e;
 	font-family: "DepartureMono Regular";
 }
 
@@ -38,11 +38,12 @@ section {
 }
 
 div.header, div.footer, div.container__sidebar, div.container__main, div.login {
-	background: #44325c;
+	background: #2d2438;
 	padding: 8px 12px;
-	border-radius: 10px;
+	border: 2px solid #44325c;
+	border-radius: 5px;
 	margin: 10px 6px;
-	box-shadow: -5px -6px #292233;
+	box-shadow: -5px -6px #1b1820;
 }
 
 div.header {
@@ -140,7 +141,7 @@ ul.container__sidebar__navbar li, div.container__sidebar details > summary {
 li.container__sidebar__navbar__header, div.container__sidebar details > summary {
 	font-weight: bold;
 	background: #5e4a7d;
-	color: #36284a;
+	color: #2d2438;
 }
 
 ul.container__sidebar__navbar li {
@@ -264,7 +265,7 @@ form.guestbook__form fieldset > * {
 .guestbook__form__input {
 	width: 100%;
 	border: 2px solid #5e4a7d;
-	background: #4c3c66;
+	background: #382f47;
 }
 
 input.guestbook__form__input {
@@ -284,16 +285,16 @@ input[type="submit"].guestbook__form__submit {
 	margin-right: auto;
 	display: block;
 	margin-top: 15px;
-	background: #624d84;
+	background: #41305d;
 	font-weight: bold;
 	font-family: "DepartureMono Regular";
 	border-radius: 3px;
-	border: 3px solid #765d9d;
+	border: 3px solid #4d3d68;
 }
 
 input[type="submit"].guestbook__form__submit:hover {
-	background: #554374;
-	border-color: #67518a;
+	background: #372a4c;
+	border-color: #3b2f50;
 	cursor: pointer;
 }
 
