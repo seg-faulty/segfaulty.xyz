@@ -333,3 +333,8 @@ figcaption {
 	text-align: center;
 	font-style: italic;
 }
+
+img {
+	max-width: 100%;
+}
+
