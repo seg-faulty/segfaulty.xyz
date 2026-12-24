@@ -26,12 +26,11 @@ The site can be accessed at `<your local ip>:<port>` in your browser. Initially,
 - Dynamic header/footer (show "website" when connected via clearnet, "eepsite" when via I2P)
 - Admin account registration and login
 - Basic admin dashboard, approving/deleting guestbook messages
-- Submitting messages to guestbook
+- Guestbook
 - Mobile site
 
 ### PLANNED:
 - Tor version
-- Show whether a guestbook message was sent via clearnet, I2P, or Tor
 - Visually appealing and structured admin dashboard
 - Blog on homepage
 - RSS feed for blog
@@ -40,6 +39,11 @@ The site can be accessed at `<your local ip>:<port>` in your browser. Initially,
 - Projects page
 
 ## Changelog
+
+### Thursday 24th December 2026
+
+- Add indicator for whether a guestbook message was sent via clearnet, I2P, or Tor
+- Inform the user after submitting to guestbook that their message will show after admin approval
 
 ### Monday 21st December 2026
 

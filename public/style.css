@@ -258,6 +258,7 @@ div.guestbook__container {
 	flex: 1 1 1px;
 	overflow-y: scroll;
 	border: 1px solid #7a6d8b;
+	position: relative;
 }
 
 div.guestbook {
@@ -289,4 +290,19 @@ figcaption {
 img {
 	max-width: 100%;
 }
+
+.sentfrom:hover~.sentfrom-context {
+	display: block;
+}
+
+.sentfrom-context {
+	display: none;
+	background: black;
+	color: white;
+	width: fit-content;
+	position: absolute;
+	z-index: 1;
+	padding: 3px 5px;
+}
+
 

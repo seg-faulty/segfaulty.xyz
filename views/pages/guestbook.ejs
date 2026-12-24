@@ -39,12 +39,18 @@
 			<a class="nerdfont" href="/guestbook?p=<%= pageNo+1 %>"></a>
 		<% } %>
 	</div>
+
+	<% function getMessageSentFromIcon(sentFrom) { %>
+		<% const icons = { "Clearnet": "󰖟", "I2P": "󰰅", "Tor": "" }; %>
+		<% return icons[sentFrom]; %>
+	<% } %>
+
 	<div class="guestbook__container">
-				<% const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]; %>
+		<% const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]; %>
 		<% const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; %>
 		<% entries.forEach(entry => { %>
 			<div class="guestbook__container__entry">
-				<p><strong><%= entry["DisplayName"] %></strong></p>
+				<p><strong><%= entry["DisplayName"] %></strong> <span class="sentfrom nerdfont"><%= getMessageSentFromIcon(entry["SentFrom"]) %></span> <span class="sentfrom-context">This message was posted using <%= (entry["SentFrom"] === "Clearnet") ? "the" : "" %> <%= entry["SentFrom"] %></span></p>
 				<% if (entry["Link"].length) { %>
 					<p><a href="<%= entry["Link"] %>"><%= entry["Link"] %></a></p>
 				<% } %>

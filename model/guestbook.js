@@ -31,7 +31,7 @@ async function getQueuePageCount() {
 }
 
 async function getPublic(pageNo) {
-	const [results, fields] = await getConnection().query("SELECT ID, DisplayName, Link, Message, unix_timestamp(WhenPosted) * 1000 as Timestamp FROM Guestbook WHERE IsApproved = TRUE ORDER BY WhenPosted DESC LIMIT ?,?", [ENTRIES_PER_PAGE*(pageNo-1), ENTRIES_PER_PAGE]);
+	const [results, fields] = await getConnection().query("SELECT ID, DisplayName, Link, Message, unix_timestamp(WhenPosted) * 1000 as Timestamp, SentFrom FROM Guestbook WHERE IsApproved = TRUE ORDER BY WhenPosted DESC LIMIT ?,?", [ENTRIES_PER_PAGE*(pageNo-1), ENTRIES_PER_PAGE]);
 	return results;
 }
 
