@@ -23,7 +23,9 @@ async function view(req, res) {
 
 	const entries = await guestbook.getPublic(pageNo);
 
-	res.render('pages/guestbook', { pageNo: pageNo, pageCount: pageCount, entries: entries });
+	let submitted = parseInt(req.query['submitted']);
+	
+	res.render('pages/guestbook', { pageNo: pageNo, pageCount: pageCount, entries: entries, submitted: submitted });
 }
 
 async function submit(req, res) {
@@ -71,7 +73,7 @@ async function submit(req, res) {
 		return false;
 	}
 
-	res.status(200).redirect('/guestbook');
+	res.status(200).redirect('/guestbook?submitted=1');
 	
 	return true;
 }
